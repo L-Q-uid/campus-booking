@@ -1,6 +1,6 @@
 # CampusBook 校园场地预约平台
 
-CampusBook 是一个适合放入后端开发实习简历的校园场地预约项目。用户可以筛选自习室、研讨室、机房和活动场地，提交预约，查询个人记录并取消预约。
+CampusBook 是一个校园场地预约项目。用户可以筛选自习室、研讨室、机房和活动场地，提交预约，查询个人记录并取消预约。
 
 ![Java](https://img.shields.io/badge/Java-17-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.6-6DB33F)
