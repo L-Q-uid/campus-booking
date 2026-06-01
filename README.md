@@ -103,6 +103,4 @@ src/main/java/com/resume/campusbooking/
 └─ web/           REST API
 ```
 
-## 简历描述参考
 
-**CampusBook 校园场地预约平台**：基于 Spring Boot、MySQL 和 Redis 独立实现校园场地预约系统，支持场地筛选、预约提交、记录查询和取消预约；使用数据库条件查询检测时间区间冲突，通过 Redis 分布式锁控制同一场地并发预约，并使用 Redis 缓存场地列表；使用 Docker Compose 编排应用、MySQL 与 Redis，通过 GitHub Actions 自动执行测试。
