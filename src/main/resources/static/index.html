@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusBook - 校园场地预约</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">CB</span>
+            <div>
+                <strong>CampusBook</strong>
+                <small>校园场地预约平台</small>
+            </div>
+        </div>
+        <button class="secondary-button" id="showBookingsButton">我的预约</button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <p class="eyebrow">CAMPUS SPACE SERVICE</p>
+                <h1>快速找到合适场地，<br>让校园活动更简单。</h1>
+                <p class="hero-copy">统一查看自习室、研讨室、运动场地和活动空间，在线提交预约并管理记录。</p>
+            </div>
+            <div class="hero-card">
+                <span>今日服务</span>
+                <strong>6</strong>
+                <small>个开放场地</small>
+            </div>
+        </section>
+
+        <section class="toolbar">
+            <input id="keywordInput" type="search" placeholder="搜索名称、位置或设施">
+            <select id="typeSelect">
+                <option value="">全部类型</option>
+                <option value="自习室">自习室</option>
+                <option value="研讨室">研讨室</option>
+                <option value="运动场地">运动场地</option>
+                <option value="机房">机房</option>
+                <option value="活动室">活动室</option>
+            </select>
+            <button id="searchButton">搜索场地</button>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">AVAILABLE VENUES</p>
+                <h2>可预约场地</h2>
+            </div>
+            <span id="venueCount"></span>
+        </section>
+        <section class="venue-grid" id="venueGrid"></section>
+    </main>
+
+    <dialog id="bookingDialog">
+        <form id="bookingForm">
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow">NEW BOOKING</p>
+                    <h2>预约 <span id="selectedVenueName"></span></h2>
+                </div>
+                <button type="button" class="icon-button" data-close="bookingDialog">×</button>
+            </div>
+            <input id="venueId" name="venueId" type="hidden">
+            <div class="form-grid">
+                <label>学号<input name="studentId" required placeholder="例如：20260001"></label>
+                <label>姓名<input name="studentName" required placeholder="请输入姓名"></label>
+                <label>日期<input name="bookingDate" type="date" required></label>
+                <label>开始时间<input name="startTime" type="time" required></label>
+                <label>结束时间<input name="endTime" type="time" required></label>
+                <label class="full-width">用途<textarea name="purpose" required placeholder="例如：课程项目小组讨论"></textarea></label>
+            </div>
+            <button class="submit-button" type="submit">提交预约</button>
+        </form>
+    </dialog>
+
+    <dialog id="bookingsDialog">
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">MY BOOKINGS</p>
+                <h2>我的预约</h2>
+            </div>
+            <button type="button" class="icon-button" data-close="bookingsDialog">×</button>
+        </div>
+        <div class="lookup-row">
+            <input id="studentLookup" placeholder="输入学号查询">
+            <button id="lookupButton">查询</button>
+        </div>
+        <div id="bookingList" class="booking-list empty-state">输入学号查看预约记录</div>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+    <script src="/app.js"></script>
+</body>
+</html>
